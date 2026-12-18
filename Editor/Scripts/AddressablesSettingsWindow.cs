@@ -13,7 +13,7 @@ namespace Virtuademy.SDK.Environments.Editor
     /// <summary>
     /// The Addressables settings window (menu Virtuademy > Advanced > Addressables settings): the Unity Addressables settings the
     /// build of Publish Environments relies on, each with a check or a warning icon and, in its tooltip, what the SDK expects, and
-    /// Fix build settings while anything differs. Until 2026.7 it was the "Advanced settings" section at the foot of Publish
+    /// Fix build settings while anything differs. Until 2027.1 it was the "Advanced settings" section at the foot of Publish
     /// Environments, which keeps the banner that says when the settings are not the SDK's and opens this window from Details.
     /// </summary>
     /// <remarks>

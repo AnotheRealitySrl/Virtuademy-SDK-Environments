@@ -2,7 +2,7 @@
 
 ## v10.1.0
 
-Platform 2026.7. Minor: backward compatible for published environments and for creator projects that use the
+Platform 2027.1. Minor: backward compatible for published environments and for creator projects that use the
 placeholders and the scripting API, with two exceptions for editor code, noted where they are: the removal of
 `AddressablesBundleScriptableObject` (three editor types) and of the `SpawnableObjectEditor` inspector.
 **Requires Virtuademy-SDK-Core 0.4.0 and SPACS-Tasks 3.1.0.**
@@ -67,7 +67,7 @@ In short:
   not on every repaint.
 
 The review fixes below warrant a minor bump: fixes, two values appended to `EnvironmentsBuildFailure`, the six per-module define-symbol
-classes kept as `[Obsolete]` shells. No public member removed or renamed by them. The 2026.7 entries below warrant a minor bump, except the removal of the editor type `SpawnableObjectEditor` (see Changed), which warrants a major one. The connection commands add four
+classes kept as `[Obsolete]` shells. No public member removed or renamed by them. The 2027.1 entries below warrant a minor bump, except the removal of the editor type `SpawnableObjectEditor` (see Changed), which warrants a major one. The connection commands add four
 `EnvironmentsCli` commands, one option on every command and the exit codes 26 to 32 (minor; `ExitApiHostMismatch` stays defined and is no
 longer returned, and a `-vdExpectTenant` that names another tenant is now 30 instead of 24). The window's menu path
 (Publish Environments, was Addressables management) and `tenant-config`, which now writes the connection store and reports
@@ -218,39 +218,39 @@ and the exit codes 37 and 38; the Environment Details window and the scene row's
   opens the Back Office in the browser on the first ticked world the access covers (`?world=<id>`), or on its home page,
   with no world parameter, when no such world is ticked (the tenant level alone included). An API that predates the
   route answers 404 or 405 and the group shows no button, with no message. The group's **Log out** button is red.
-- **Third-person hold preview** (2026.7, minor): the SpawnableObject inspector's "Preview third-person hold" button
+- **Third-person hold preview** (2027.1, minor): the SpawnableObject inspector's "Preview third-person hold" button
   shows a mannequin (Unity primitives, not saved) holding the item as desktop, web and mobile hold it in third person,
   from its hold offset and right-hand pivot; "Hide preview" removes it. The inspector moved to the editor assembly
   (`SpawnableObjectPlaceholderEditor`), with its hand-reference buttons as before.
-- **`SpawnableObjectPlaceholder.customThirdPersonHold` / `thirdPersonHoldOffset`** (2026.7, minor): on desktop, web
+- **`SpawnableObjectPlaceholder.customThirdPersonHold` / `thirdPersonHoldOffset`** (2027.1, minor): on desktop, web
   and mobile, in third person, an item held with the hand at its own offset from the avatar's chest instead of the
   platform's default. Off by default.
-- **`PickablePlaceholder.dragMode`** (2026.7, minor): `Icon` (default) drags the item as its icon on desktop, web and
+- **`PickablePlaceholder.dragMode`** (2027.1, minor): `Icon` (default) drags the item as its icon on desktop, web and
   mobile, back where it was on release unless used on a target or dropped on the inventory, as every pickable was
   dragged on desktop until now; `Model` drags the 3D object as a manipulable. A pickable serialized before the field
   existed (every published environment) loads as `Icon`: no environment changes behaviour.
-- **`IToolsApi.ToolUseStarted` / `ToolUseEnded`, `ToolUse`** (2026.7, minor): every player's tool uses, this player's
+- **`IToolsApi.ToolUseStarted` / `ToolUseEnded`, `ToolUse`** (2027.1, minor): every player's tool uses, this player's
   (`IsLocal`) and, in a multiplayer session, the others', with the tool's name, the player and an `Aim` transform
   (where the use starts, its forward; for another player at their avatar's right hand). An effect every player sees
   (a spray's jet) starts under `Aim` and stops on `ToolUseEnded`; what the use does to the world is done only for
   `IsLocal` uses.
-- **`InventoryPlaceholder.returnItemsToOriginOnLeave`** (2026.7, minor): in a multiplayer session the items a player
+- **`InventoryPlaceholder.returnItemsToOriginOnLeave`** (2027.1, minor): in a multiplayer session the items a player
   took from the scene for themselves go back into the room when they leave, near where they left (default) or where
   each was at the start (on).
-- **Task panel placement per platform** (2026.7, minor): `TaskUIPlaceholder.desktopPlacement`, `mobilePlacement` and
+- **Task panel placement per platform** (2027.1, minor): `TaskUIPlaceholder.desktopPlacement`, `mobilePlacement` and
   `vrPlacement` (`ETaskPanelPlacement`: `InWorld`, `WithPlayer`) choose for each platform whether the panel stands in the
   world, where the placeholder is, or goes with the player (on the screen on desktop and mobile; in VR on their
   left beside the view, its top at about eye height, moving and turning with their body). Defaults keep today's
   behaviour: desktop and mobile with the player, VR in the world. In the world, `worldPanelSize` (metres, 0.61 x 0.69
   by default) times the placeholder's scale sets the panel's size; selecting the placeholder draws its outline in the Scene view.
-- **One task panel with the player at a time** (2026.7, minor): `TaskUIPlaceholder.ShowAsPersonalPanel()` (also from
+- **One task panel with the player at a time** (2027.1, minor): `TaskUIPlaceholder.ShowAsPersonalPanel()` (also from
   Visual Scripting) makes that placeholder's panel the one shown with the player; the first created is shown until
   then, the others wait hidden with their state. Panels in the world are unaffected.
-- **The inventory's item slots round up so the grid has no holes** (2026.7, minor): on the first page to whole columns
+- **The inventory's item slots round up so the grid has no holes** (2027.1, minor): on the first page to whole columns
   once a second column starts (whole rows in VR), past it to whole pages, with empty, usable slots;
   `InventoryPlaceholder.inventorySlotsCount` follows (with `SlotCountsChanged`), as it does when an item that does not
   fit adds a slot. The equipment's slots are declared, so its columns, rows and pages show empty, inert cells instead.
-- **`IToolsApi.HeldToolModel`** (2026.7, minor): the held tool's 3D model in the avatar's hand, on desktop and mobile in
+- **`IToolsApi.HeldToolModel`** (2027.1, minor): the held tool's 3D model in the avatar's hand, on desktop and mobile in
   third person, where an effect of the tool (a spray's jet) starts; null in first person, when the tool shows no model,
   and in VR.
 - **`InventoryPlaceholder`** (`ScriptingApi/Placeholders/Pickable/`), one placeholder for the tools radial menu and the
@@ -358,23 +358,23 @@ and the exit codes 37 and 38; the Environment Details window and the scene row's
   Pro Essential Resources once when a project lacks them (not in batch mode), so the SDK's texts no longer render
   magenta in a new creator project. `Virtuademy/Advanced/Developer/Generate theme tokens` is the same kind of
   developer-only menu.
-- **`ToolItemPlaceholder.useMode`** (`EToolUseMode`: `None`, the default and the behaviour before 2026.7, `Click`,
+- **`ToolItemPlaceholder.useMode`** (`EToolUseMode`: `None`, the default and the behaviour before 2027.1, `Click`,
   `Hold`), **`onUseEnded`**, **`showModelInHand`** and **`pickupSharing`** (`EToolPickupSharing`: `AsInventory`, the
-  default, `PickerOnly`, `Everyone`) (2026.7, minor): how a tool is used (one press, or held with `onUseEnded` on
+  default, `PickerOnly`, `Everyone`) (2027.1, minor): how a tool is used (one press, or held with `onUseEnded` on
   release), whether its 3D model shows in the hand on desktop, web and mobile, and who gets a tool picked up in a
   multiplayer session.
-- **`WearablePlaceholder.wearSlot`, `onWorn` and `onRemoved`** (2026.7, minor): the equipment slot a wearable goes in
+- **`WearablePlaceholder.wearSlot`, `onWorn` and `onRemoved`** (2027.1, minor): the equipment slot a wearable goes in
   (empty: the wear inventory's own), and events when the player wears it and takes it off.
-- **`InventorySlotPlaceholder.startingItems`** and **`ToolInventoryPlaceholder.pickedToolsShared`** (2026.7, minor):
+- **`InventorySlotPlaceholder.startingItems`** and **`ToolInventoryPlaceholder.pickedToolsShared`** (2027.1, minor):
   new fields on the existing placeholders, as on `InventoryPlaceholder`: items in the slot inventory at start, and
   picked tools shared with every player.
-- **Interaction events for scripts** (2026.7, minor): `InteractablePlaceholder.OnHoverEnter`, `OnHoverExit`,
+- **Interaction events for scripts** (2027.1, minor): `InteractablePlaceholder.OnHoverEnter`, `OnHoverExit`,
   `OnSelectEnter`, `OnSelectExit` and `OnInteract`, C# events carrying `InteractionEventArgs` (the controller,
   `EInteractionControllerType`: Mouse, Ray, Hand, Touch; and the hand, `EInteractionHand`), raised by the application
   only. Every handler runs; a handler's exception is then thrown, not swallowed.
 - **`InteractablePlaceholder.VRControllers`** (`EVRInteractionControllers` flags: `Ray`, `Hands`; both by default)
-  (2026.7, minor): which VR controllers can hover, select and interact with the object.
-- **Procedures** (2026.7, minor): `ProcedurePlaceholder` on a task system's object turns it into a procedure: scored
+  (2027.1, minor): which VR controllers can hover, select and interact with the object.
+- **Procedures** (2027.1, minor): `ProcedurePlaceholder` on a task system's object turns it into a procedure: scored
   tasks (each worth `maxScore x weight / total weight`, largest-remainder rounding), wrong attempts (`errorPenalty`),
   hints (`hintsEnabled`, `hintPenalty`, `hintCharge`: OncePerTask, Never; a hint asked again on a task never costs again), errors (`maxErrors`), time
   (`timeLimitSeconds`), fail conditions (`onFailCondition`: EndNow, ContinueAsFailed), failed tasks (`onTaskFailed`:
@@ -394,7 +394,7 @@ and the exit codes 37 and 38; the Environment Details window and the scene row's
   task's targets for a moment (`hintShowsTarget`); `sharedFeedback` gives a mark and flash to targets whose cue has no
   feedback objects. Cues bound to tasks now show Wrong for a wrong result and Right for a completion, with or without a
   procedure (not for steps a step setter skips).
-- **Task elements** (2026.7, minor): ready-made ways to detect an action and report it on a task, as placeholders
+- **Task elements** (2027.1, minor): ready-made ways to detect an action and report it on a task, as placeholders
   (`ElementPlaceholderBase`: `task`, `reportOnlyWhenTaskActive`, `completedBy`, `Report(TaskResult)`, `Reported`,
   `onRight`/`onWrong`/`onReported`) and prefabs in `Runtime/Tasks/Prefabs/Elements` (element, Interactable, Visual
   Scripting Interactable, interaction cue with feedback objects, a model to replace): **Target** (`ProcTarget`: interact
@@ -448,7 +448,7 @@ and the exit codes 37 and 38; the Environment Details window and the scene row's
   Finished (Passed, Score, MaxScore), On Score Changed, On Hint Used; `ITasksApi.RequestHint(procedure)`. The Procedure
   placeholder's inspector says what will not work as set (not on a task system, missing summary or feedback panels) and
   warns when the scene's legacy ControlManager / ExperienceVerbManager graphs also send experience statements.
-- **`ITasksApi`** (`IVirtuademyGameplay.Current.Tasks`, namespace `Virtuademy.Environments.ScriptingApi.Tasks`) (2026.7,
+- **`ITasksApi`** (`IVirtuademyGameplay.Current.Tasks`, namespace `Virtuademy.Environments.ScriptingApi.Tasks`) (2027.1,
   minor): the tasks by their objects, for interpreted scripts: `GetTaskState`, `CompleteTask(task)`,
   `CompleteTask(task, TaskResult)`, `ReportAttempt`, `FailTask(task, reason)`, `UnlockTask`, events `TaskStateChanged`
   (`TaskStateChangedHandler`) and `TaskResultReported` (`TaskResultHandler`). `TaskResult` (class: `ETaskOutcome`
@@ -456,13 +456,13 @@ and the exit codes 37 and 38; the Environment Details window and the scene row's
   call `Task.CompleteTask()` itself (CS0012: `Task` derives from a `SPACS.Graphs` type the script assembly does not
   reference); these go through the object. Nodes: Complete Task With Result, Report Attempt, Get Task State, On Task
   Attempt. A report on a completed, failed or locked task is ignored (logged once per task).
-- **Task nodes Fail Task, Unlock Task, On Task Unlocked, On Task Failed** (2026.7, minor) ("Virtuademy Tasks"); a node
+- **Task nodes Fail Task, Unlock Task, On Task Unlocked, On Task Failed** (2027.1, minor) ("Virtuademy Tasks"); a node
   without a task throws. On Task Failed is raised for failures only (On Task Completed still carries Completed false).
-- **`TaskUIPlaceholder.ETaskPanelPlacement.Hidden`** (2026.7, minor): no task panel on that platform.
-- **`TaskSystemVirtuademy.SetRpcManager`** and **`WhenRpcManagerReady`** (2026.7, minor): the application hands the task
+- **`TaskUIPlaceholder.ETaskPanelPlacement.Hidden`** (2027.1, minor): no task panel on that platform.
+- **`TaskSystemVirtuademy.SetRpcManager`** and **`WhenRpcManagerReady`** (2027.1, minor): the application hands the task
   system its RPC manager, and the tasks, the step setter and the revert callback wait for it on that call instead of
   checking every frame.
-- **Interaction cue** (2026.7, minor): `InteractionCuePlaceholder` shows how an object can be used, with the look of the
+- **Interaction cue** (2027.1, minor): `InteractionCuePlaceholder` shows how an object can be used, with the look of the
   Showcase highlight: a cyan rim that pulses on the next target (or is fixed, `ECueNextTargetStyle`), a rim on hover and
   selection, green or red for a right or wrong action (`ShowRight`, `ShowWrong`, `ShowResult`, for `FeedbackSeconds`),
   nothing when completed or locked. `State` (`EInteractionCueState`) resolves Locked > Right/Wrong > Completed >
@@ -493,14 +493,14 @@ and the exit codes 37 and 38; the Environment Details window and the scene row's
   world whatever the object's scale, the label at the settings' `labelScale` (2: body text 56 mm); the flash's soft Shadow disc is off in
   `CueFeedback`.
 - **`InteractablePlaceholder.IsBlocked`** and **`OnBlockedChanged`** (`InteractableBlockedChangedHandler(bool blocked)`)
-  (2026.7, minor): whether the application blocks interaction with the object (selected or manipulated by another
+  (2027.1, minor): whether the application blocks interaction with the object (selected or manipulated by another
   user, edited, locked, blocked by a node), and an event when that changes from free to blocked or back.
-- **Scene panels from scripts** (2026.7, minor): `IUIApi.ShowPanel`, `HidePanel`, `SetPanelText`, `SetPanelVariant`,
+- **Scene panels from scripts** (2027.1, minor): `IUIApi.ShowPanel`, `HidePanel`, `SetPanelText`, `SetPanelVariant`,
   `SetHudCount`, `SetHudHint`, `SetListItemDone`, `ShowCheckResult` and the event `PanelButtonPressed`, for the UI
   Toolkit panels an environment places in its scene.
-- **`TaskUIPlaceholder.PersonalPanelRequest`** and **`PersonalPanelRequested`** (2026.7, minor): `ShowAsPersonalPanel()`
+- **`TaskUIPlaceholder.PersonalPanelRequest`** and **`PersonalPanelRequested`** (2027.1, minor): `ShowAsPersonalPanel()`
   is kept until the panel exists, so a call made before it (On Start) is applied when it is created.
-- **`InventoryPlaceholder.InventoryModeChangedHandler`** (2026.7, minor): `InventoryModeChanged` is a named delegate
+- **`InventoryPlaceholder.InventoryModeChangedHandler`** (2027.1, minor): `InventoryModeChanged` is a named delegate
   (previous mode, new mode), usable from interpreted scripts.
 
 #### Changed

@@ -93,7 +93,7 @@ namespace Virtuademy.SDK.Environments.UIKit
             border = new Color32(255, 255, 255, 31),
             text = new Color32(255, 255, 255, 255),
             textSecondary = new Color32(184, 188, 198, 255),
-            // Decided for 2026.7: the blue of the new Virtuademy brand.
+            // Decided for 2027.1: the blue of the new Virtuademy brand.
             action = new Color32(0, 110, 245, 255),
             onAction = new Color32(255, 255, 255, 255),
             // The green, orange and red of the SDK's uGUI panels, kept so old and new panels agree.

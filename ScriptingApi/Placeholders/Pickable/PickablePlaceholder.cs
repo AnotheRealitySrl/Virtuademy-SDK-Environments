@@ -15,7 +15,7 @@ namespace Virtuademy.Environments.ScriptingApi.Placeholders
         Model = 0,
 
         /// <summary>The item becomes its icon while dragged; released, it goes back where it was, unless it is used on a
-        /// target or dropped on the inventory (the default, and how every pickable was dragged before 2026.7).</summary>
+        /// target or dropped on the inventory (the default, and how every pickable was dragged before 2027.1).</summary>
         Icon = 1,
     }
 

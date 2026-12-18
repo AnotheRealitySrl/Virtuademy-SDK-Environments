@@ -203,7 +203,7 @@ namespace Virtuademy.SDK.Environments.Editor
         public const int ExitZipsMissing = 22;
 
         /// <summary>
-        /// No longer returned, and reserved: <c>tenant-config</c> refused to put the file where git did not ignore it. Since 2026.7.0
+        /// No longer returned, and reserved: <c>tenant-config</c> refused to put the file where git did not ignore it. Since 2027.1.0
         /// the file's credential goes into the connection store and nothing is written to the project. Scripts written for earlier
         /// versions read 23 with that meaning, so the number is not reused.
         /// </summary>
@@ -875,7 +875,7 @@ namespace Virtuademy.SDK.Environments.Editor
         private static async Task<int> TenantConfigAsync(Options options)
         {
             if (options.ConfigFolder != null || options.AllowTracked)
-                Debug.LogWarning(log_prefix + "tenant-config: -vdConfigFolder and -vdAllowTracked are ignored since 2026.7.0: " +
+                Debug.LogWarning(log_prefix + "tenant-config: -vdConfigFolder and -vdAllowTracked are ignored since 2027.1.0: " +
                                  "the file's credential goes into the connection store, and nothing is written to the project.");
 
             try

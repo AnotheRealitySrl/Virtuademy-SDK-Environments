@@ -9,10 +9,10 @@ namespace Virtuademy.Environments.ScriptingApi.Placeholders
 {
     public class InventoryItemTriggerDetectorPlaceholder : SceneComponentPlaceholderBase
     {
-        /// <summary>How the target is activated by a tool (2026.7).</summary>
+        /// <summary>How the target is activated by a tool (2027.1).</summary>
         public enum EActivation
         {
-            /// <summary>Bringing the right tool to it is enough (as before 2026.7).</summary>
+            /// <summary>Bringing the right tool to it is enough (as before 2027.1).</summary>
             Contact = 0,
             /// <summary>The tool must touch it while it is used (VR: the trigger; a Hold tool keeps acting while held).</summary>
             Use = 1,
@@ -38,7 +38,7 @@ namespace Virtuademy.Environments.ScriptingApi.Placeholders
         public Transform feedbackCheckPosition;
 
         /// <summary>
-        /// True when an Item On Target element reports this detector's results (2026.7): the element's cue and the
+        /// True when an Item On Target element reports this detector's results (2027.1): the element's cue and the
         /// procedure show the right or wrong feedback, so the application shows none of its own here (it showed both).
         /// </summary>
         public bool ElementShowsFeedback { get; internal set; }
@@ -51,7 +51,7 @@ namespace Virtuademy.Environments.ScriptingApi.Placeholders
         public bool LastActionByLocalPlayer { get; internal set; } = true;
 
         /// <summary>
-        /// True while this target takes no item (2026.7): an Item On Target element whose task is completed, failed or
+        /// True while this target takes no item (2027.1): an Item On Target element whose task is completed, failed or
         /// locked. The application then asks before it spends anything: the item keeps its use and stays in the
         /// inventory, and neither the right nor the wrong events and feedback fire. Without it, a counted key used again
         /// on a door already open lost a use and could leave a later task impossible (Quest test, 2026-11-02).

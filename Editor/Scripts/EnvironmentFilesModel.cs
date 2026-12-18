@@ -17,7 +17,7 @@ namespace Virtuademy.SDK.Environments.Editor
     /// <summary>Whether the tenant's platform can receive thumbnails and localization files from the SDK (<see cref="EnvironmentFilesService.SupportOf"/>).</summary>
     internal enum WriteSupport
     {
-        /// <summary>The tenant's platform version is 2026.7.0 or later.</summary>
+        /// <summary>The tenant's platform version is 2027.1.0 or later.</summary>
         Supported,
 
         /// <summary>It is earlier: nothing is sent, the Back Office is the way.</summary>

@@ -46,7 +46,7 @@ namespace Virtuademy.Environments.ScriptingApi
         Transform HeldToolModel { get; }
 
         /// <summary>
-        /// A tool's use started, this player's or, in a multiplayer session, another player's (2026.7): a press of the
+        /// A tool's use started, this player's or, in a multiplayer session, another player's (2027.1): a press of the
         /// use key, or the start of a held use. For an effect every player sees: start it under <see cref="ToolUse.Aim"/>,
         /// and act on the world only when <see cref="ToolUse.IsLocal"/>.
         /// </summary>
