@@ -82,7 +82,7 @@ namespace Virtuademy.Environments.ScriptingApi.Placeholders
             || vrPlacement == ETaskPanelPlacement.InWorld;
 
 #if UNITY_EDITOR
-        // The world panel's preview in the Scene view (2026.7): its outline at the size and scale the application
+        // The world panel's preview in the Scene view (2027.1): its outline at the size and scale the application
         // gives it, the card's header strip at the top, and the side it is read from. Editor only.
         private void OnDrawGizmos()
         {

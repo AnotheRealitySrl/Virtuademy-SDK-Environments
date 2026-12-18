@@ -10,7 +10,7 @@ namespace Virtuademy.Environments.ScriptingApi.Placeholders
     /// <summary>How the player uses a tool held in the hand.</summary>
     public enum EToolUseMode
     {
-        /// <summary>The tool has no use: holding it is all it does (the behaviour before 2026.7).</summary>
+        /// <summary>The tool has no use: holding it is all it does (the behaviour before 2027.1).</summary>
         None = 0,
         /// <summary>Each press of the use key is one use.</summary>
         Click = 1,
@@ -50,7 +50,7 @@ namespace Virtuademy.Environments.ScriptingApi.Placeholders
             }
         }
 
-        [Tooltip("How the player uses the tool in the hand with the platform's use key. None: no use (as before 2026.7).")]
+        [Tooltip("How the player uses the tool in the hand with the platform's use key. None: no use (as before 2027.1).")]
         public EToolUseMode useMode = EToolUseMode.None;
 
         [Tooltip("Hold only: the use key was released. The use itself raises the Pickable's On Item Used.")]

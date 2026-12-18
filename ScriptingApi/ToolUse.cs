@@ -3,7 +3,7 @@
 namespace Virtuademy.Environments.ScriptingApi
 {
     /// <summary>
-    /// One use of a tool, by this player or another (2026.7): what <see cref="IToolsApi.ToolUseStarted"/> and
+    /// One use of a tool, by this player or another (2027.1): what <see cref="IToolsApi.ToolUseStarted"/> and
     /// <see cref="IToolsApi.ToolUseEnded"/> pass. An effect that every player should see (a spray's jet) starts under
     /// <see cref="Aim"/> for every use, and stops at its end; what the use does to the world (a target hit, a use
     /// spent) is done only for <see cref="IsLocal"/> uses, by the player who uses the tool.

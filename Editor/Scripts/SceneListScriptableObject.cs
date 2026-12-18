@@ -22,7 +22,7 @@ namespace Virtuademy.SDK.Environments.Editor
             [SerializeField] private SceneAsset scene;
             [SerializeField] private bool includeInBuild = true;
             // A scene the list has not seen yet is built for every platform; a platform the creator turns off is saved
-            // with the scene's entry, so it stays off. Entries saved before 2026.7 keep what they have: an entry with VR
+            // with the scene's entry, so it stays off. Entries saved before 2027.1 keep what they have: an entry with VR
             // and WebGL cannot tell the old default from a choice.
             [SerializeField] private ESupportedPlatform supportedPlatforms = ESupportedPlatform.VR | ESupportedPlatform.WebGL | ESupportedPlatform.Mobile;
 
@@ -101,11 +101,11 @@ namespace Virtuademy.SDK.Environments.Editor
         [Tooltip("Folders the creator excluded: their scenes, and their subfolders', are not listed. Paths relative to the project, one folder per entry.")]
         [SerializeField] private List<string> excludedFolders = new();
 
-        // 0 until the folders the list used to exclude by default have been taken out of excludedFolders (2026.7.0).
+        // 0 until the folders the list used to exclude by default have been taken out of excludedFolders (2027.1.0).
         [SerializeField, HideInInspector] private int exclusionsVersion;
 
         /// <summary>
-        /// The folders the list excluded on its own up to 2026.6, which every list created then still carries. Since 2026.7.0
+        /// The folders the list excluded on its own up to 2026.6, which every list created then still carries. Since 2027.1.0
         /// nothing is excluded unless the creator excludes it: <see cref="SyncWithProject"/> takes these out of a list once.
         /// </summary>
         public static readonly string[] DefaultExcludedFolders =
@@ -197,7 +197,7 @@ namespace Virtuademy.SDK.Environments.Editor
             sceneConfigurations ??= new List<SceneConfiguration>();
             excludedFolders ??= new List<string>();
 
-            // Up to 2026.6 the list excluded some folders on its own; since 2026.7.0 only the creator excludes.
+            // Up to 2026.6 the list excluded some folders on its own; since 2027.1.0 only the creator excludes.
             bool migrated = false;
             if (exclusionsVersion < 1)
             {

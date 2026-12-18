@@ -42,7 +42,7 @@ namespace Virtuademy.SDK.Environments.Editor
     /// of the connection (<see cref="EditorApiEndpoint.ApplicationApiUrlOf"/>). Before a place's file is replaced, the file it holds is
     /// saved into <see cref="PublishFolder"/> unless the project already holds it; nothing is rolled back.
     /// <para>
-    /// <b>Writes need a tenant on 2026.7.0 or later</b> (<see cref="SupportOf(string)"/>), decided before any request; a tenant that
+    /// <b>Writes need a tenant on 2027.1.0 or later</b> (<see cref="SupportOf(string)"/>), decided before any request; a tenant that
     /// does not report its version is tried, and a 404 or 405 answer is the same refusal. Reads work on every tenant. The messages never
     /// name a version.
     /// </para>
